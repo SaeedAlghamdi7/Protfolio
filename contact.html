@@ -54,26 +54,67 @@
           <div class="contact-line"><small>INSTAGRAM</small><strong>أضف رابط حسابك هنا</strong></div>
           <div class="contact-line"><small data-i18n="location">الموقع</small><strong data-i18n="locationValue">المملكة العربية السعودية</strong></div>
         </div>
-        <form class="form-card reveal" id="contact-form">
-          <label class="field"><span data-i18n="name">الاسم</span><input name="name" autocomplete="name" required data-i18n-placeholder="phName" placeholder="اسمك"></label>
-          <label class="field"><span data-i18n="emailLabel">البريد الإلكتروني</span><input type="email" name="email" autocomplete="email" required data-i18n-placeholder="phEmail" placeholder="name@example.com"></label>
-          <label class="field">
-            <span data-i18n="type">نوع الخدمة</span>
-            <select name="type" required>
-              <option value="" data-i18n="select">اختر الخدمة</option>
-              <option value="Social media design" data-i18n="optSocial">تصميم السوشيال ميديا</option>
-              <option value="Advertising campaign" data-i18n="optAds">حملة إعلانية</option>
-              <option value="Visual identity" data-i18n="optIdentity">هوية بصرية</option>
-              <option value="Print design" data-i18n="optPrint">تصميم مطبوعات</option>
-              <option value="Other" data-i18n="optOther">أخرى</option>
-            </select>
-          </label>
-          <label class="field"><span data-i18n="message">حدثني عن مشروعك</span><textarea name="message" required data-i18n-placeholder="phMessage" placeholder="بعض التفاصيل عن فكرتك..."></textarea></label>
-          <button class="btn with-arrow" type="submit" data-i18n="send">إرسال الطلب عبر البريد</button>
-          <p class="form-note" data-i18n="formNote">ملاحظة: أضف بريدك الحقيقي داخل app.js قبل نشر الموقع ليعمل نموذج التواصل.</p>
-        </form>
-      </div>
-    </section>
+        
+		<form class="form-card reveal" id="contact-form">
+
+		  <label class="field">
+			<span>الاسم الكامل</span>
+			<input name="name" type="text" autocomplete="name"
+			  placeholder="اكتب اسمك" required>
+		  </label>
+
+		  <label class="field">
+			<span>البريد الإلكتروني</span>
+			<input name="email" type="email" autocomplete="email"
+			  placeholder="name@example.com" required>
+		  </label>
+
+		  <label class="field">
+			<span>رقم الجوال</span>
+			<input name="phone" type="tel" autocomplete="tel"
+			  placeholder="+966 5xxxxxxxx" required>
+		  </label>
+
+		  <label class="field">
+			<span>نوع الخدمة</span>
+			<select name="type" required>
+			  <option value="">اختر الخدمة</option>
+			  <option value="Visual Identity">الهوية البصرية</option>
+			  <option value="Packaging Design">تصميم التغليف</option>
+			  <option value="Product Design">تصميم المنتجات</option>
+			  <option value="UI Design">واجهات المستخدم</option>
+			  <option value="Social Media Design">تصميم السوشيال ميديا</option>
+			  <option value="Other">خدمة أخرى</option>
+			</select>
+		  </label>
+
+		  <label class="field">
+			<span>اختر الباقة</span>
+			<select name="package" required>
+			  <option value="">اختر الباقة المناسبة</option>
+			  <option value="Basic Package">الباقة الأساسية — السعر يحدد لاحقاً</option>
+			  <option value="Professional Package">الباقة الاحترافية — السعر يحدد لاحقاً</option>
+			  <option value="Premium Package">الباقة المتقدمة — السعر يحدد لاحقاً</option>
+			  <option value="Custom Package">باقة مخصصة</option>
+			</select>
+		  </label>
+
+		  <label class="field">
+			<span>تفاصيل المشروع</span>
+			<textarea name="message" required
+			  placeholder="حدثني عن فكرتك ومتطلبات المشروع..."></textarea>
+		  </label>
+
+		  <button class="btn with-arrow" type="submit">
+			إرسال طلب المشروع
+		  </button>
+
+		  <p class="form-note">
+			سيتم التواصل معك لمناقشة تفاصيل المشروع والباقة المناسبة.
+		  </p>
+
+		</form>
+
   </main>
   <footer class="footer">
     <div class="container">
