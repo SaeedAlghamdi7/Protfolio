@@ -310,21 +310,73 @@ filters.forEach((btn) => {
   });
 });
 
+
 const form = document.querySelector("#contact-form");
+
 if (form) {
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const data = new FormData(form);
-    const subject = encodeURIComponent("Project inquiry — " + data.get("name"));
-    const body = encodeURIComponent(
-      "Name: " + data.get("name") +
-      "\nEmail: " + data.get("email") +
-      "\nService: " + data.get("type") +
-      "\n\n" + data.get("message")
-    );
-    window.location.href = "mailto:be.saeed.gh@gmail.com?subject=" + subject + "&body=" + body;
+
+    const submitButton = form.querySelector('[type="submit"]');
+    const originalText = submitButton?.textContent;
+
+    let status = form.querySelector(".form-status");
+
+    if (!status) {
+      status = document.createElement("p");
+      status.className = "form-status";
+      status.setAttribute("role", "status");
+      form.appendChild(status);
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = lang === "ar"
+        ? "جارٍ الإرسال..."
+        : "Sending...";
+    }
+
+    status.textContent = "";
+
+    try {
+      const response = await fetch(
+        "https://formspree.io/f/mgakbryo",
+        {
+          method: "POST",
+          body: new FormData(form),
+          headers: {
+            Accept: "application/json"
+          }
+        }
+      );
+
+      const result = await response.json();
+
+      if (response.ok) {
+        status.textContent = lang === "ar"
+          ? "تم إرسال طلبك بنجاح! شكراً لتواصلك معي."
+          : "Your message was sent successfully. Thank you!";
+
+        form.reset();
+      } else {
+        status.textContent = lang === "ar"
+          ? "تعذر الإرسال. تأكد من البيانات وحاول مرة أخرى."
+          : "Submission failed. Please check your details and try again.";
+      }
+
+    } catch (error) {
+      status.textContent = lang === "ar"
+        ? "حدث خطأ في الاتصال. حاول مرة أخرى."
+        : "Connection error. Please try again.";
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.textContent = originalText;
+      }
+    }
   });
 }
+
 
 const header = document.querySelector(".topbar");
 const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 8);
