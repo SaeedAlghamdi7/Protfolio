@@ -589,6 +589,20 @@ h1 span, h2 span { color: var(--wine); }
   display: grid;
   place-items: center;
   overflow: hidden;
+  
+.midad-logo {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.4s var(--ease);
+}
+
+.work-card:hover .midad-logo {
+  transform: scale(1.06);
+}
+
 }
 
 .work-visual::after {
