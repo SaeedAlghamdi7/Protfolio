@@ -322,7 +322,7 @@ if (form) {
       "\nService: " + data.get("type") +
       "\n\n" + data.get("message")
     );
-    window.location.href = "mailto:hello@saeedalghamdi.design?subject=" + subject + "&body=" + body;
+    window.location.href = "mailto:be.saeed.gh@gmail.com?subject=" + subject + "&body=" + body;
   });
 }
 
