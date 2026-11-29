@@ -1204,3 +1204,27 @@ html[dir="rtl"] .marquee-track { animation-direction: reverse; }
   body { background: white; }
   .hero-art, .about-photo, .work-card, .service, .step { box-shadow: none; }
 }
+
+
+.booking-section {
+    width: 100%;
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 40px 20px;
+}
+
+.booking-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.booking-header h2 {
+    font-size: 36px;
+    color: #171717;
+}
+
+.booking-header p {
+    color: #777;
+    font-size: 16px;
+    line-height: 1.8;
+}
